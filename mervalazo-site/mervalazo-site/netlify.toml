@@ -1,8 +1,0 @@
-[build]
-  functions = "netlify/functions"
-  publish = "."
-
-[[redirects]]
-  from = "/api/market-data"
-  to = "/.netlify/functions/market-data"
-  status = 200
