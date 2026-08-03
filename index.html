@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mervalazo — tu comunidad de finanzas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F2A24;
+    --panel:#173A32;
+    --panel-soft:#1E4239;
+    --line:#2E5449;
+    --text:#F3F6F4;
+    --text-dim:#A9C3BA;
+    --copper:#D08F63;
+    --copper-soft:#E8B893;
+    --copper-dark:#996040;
+    --up:#8FCBA6;
+    --down:#E08A72;
+    --radius:18px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Plus Jakarta Sans', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  a{ color:inherit; }
+
+  /* ---- header ---- */
+  header{
+    max-width:1040px; margin:0 auto;
+    padding:28px 24px;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .logo{ display:flex; align-items:center; gap:10px; font-size:18px; font-weight:700; }
+  .logo .mark{
+    width:34px; height:34px; border-radius:10px;
+    background:var(--copper); color:var(--bg);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:15px;
+  }
+  nav{ display:flex; gap:28px; font-size:14px; color:var(--text-dim); }
+  nav a{ text-decoration:none; }
+  nav a:hover{ color:var(--copper-soft); }
+  .cta-btn{
+    background:var(--copper); color:#1C1006; font-weight:600; font-size:13.5px;
+    padding:10px 18px; border-radius:999px; text-decoration:none;
+  }
+
+  /* ---- hero ---- */
+  .hero{
+    max-width:1040px; margin:0 auto;
+    padding:38px 24px 50px;
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:36px; align-items:center;
+  }
+  .hero-badge{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--panel-soft); border:1px solid var(--line);
+    padding:7px 14px; border-radius:999px; font-size:12.5px; color:var(--copper-soft);
+    margin-bottom:20px;
+  }
+  .dot{ width:7px; height:7px; border-radius:50%; background:var(--up); }
+  .hero h1{
+    font-size:38px; font-weight:700; line-height:1.18; letter-spacing:-0.01em;
+    margin-bottom:16px;
+  }
+  .hero h1 em{ font-style:normal; color:var(--copper-soft); }
+  .hero p{ color:var(--text-dim); font-size:15.5px; max-width:460px; margin-bottom:24px; }
+  .hero-actions{ display:flex; gap:12px; }
+  .btn-primary{
+    background:var(--copper); color:#1C1006; font-weight:600; font-size:14px;
+    padding:13px 22px; border-radius:999px; text-decoration:none;
+  }
+  .btn-ghost{
+    border:1px solid var(--line); color:var(--text); font-weight:500; font-size:14px;
+    padding:13px 22px; border-radius:999px; text-decoration:none;
+  }
+
+  .hero-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px;
+  }
+  .hero-card .top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;}
+  .hero-card .top span{ font-size:13px; color:var(--text-dim); }
+  .hero-card .top .badge{
+    font-size:11px; background:rgba(143,203,166,0.15); color:var(--up);
+    padding:4px 10px; border-radius:999px;
+  }
+  .mini-row{ display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .mini-row:last-child{ border-bottom:none; }
+  .mini-row .name{ color:var(--text-dim); }
+  .mini-row .val{ font-weight:600; }
+  .mini-row .up{ color:var(--up); }
+  .mini-row .down{ color:var(--down); }
+
+  /* ---- sections ---- */
+  section{ max-width:1040px; margin:0 auto; padding:14px 24px 46px; }
+  .section-head{ margin-bottom:20px; }
+  .section-head .kicker{ color:var(--copper-soft); font-size:12.5px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;}
+  .section-head h2{ font-size:23px; font-weight:700; }
+  .section-head p{ color:var(--text-dim); font-size:14px; margin-top:6px; max-width:480px;}
+
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px; transition:border-color .15s ease;
+  }
+  .card:hover{ border-color:var(--copper); }
+  .card .icon{
+    width:38px; height:38px; border-radius:11px; background:var(--panel-soft);
+    display:flex; align-items:center; justify-content:center; margin-bottom:14px; font-size:17px;
+  }
+  .card .name{ font-size:14.5px; font-weight:600; margin-bottom:4px; }
+  .card .desc{ font-size:12.5px; color:var(--text-dim); margin-bottom:14px; }
+  .card .num{ font-size:26px; font-weight:700; }
+  .card .sub{ font-size:12.5px; color:var(--text-dim); margin-top:4px; }
+
+  .list-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:6px 4px;
+  }
+  .list-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 18px; border-bottom:1px solid var(--line);
+  }
+  .list-row:last-child{ border-bottom:none; }
+  .list-left{ display:flex; align-items:center; gap:12px; }
+  .avatar{
+    width:36px; height:36px; border-radius:10px; background:var(--panel-soft);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:var(--copper-soft);
+  }
+  .list-name{ font-size:14.5px; font-weight:600; }
+  .list-sub{ font-size:12px; color:var(--text-dim); }
+  .list-right{ text-align:right; }
+  .list-price{ font-weight:600; font-size:14.5px; }
+  .list-delta{ font-size:12.5px; }
+
+  .tip{
+    background:var(--panel-soft); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px 22px; display:flex; gap:16px; align-items:flex-start;
+  }
+  .tip .icon{
+    width:38px; height:38px; border-radius:11px; background:var(--copper); color:#1C1006;
+    display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0;
+  }
+  .tip b{ color:var(--copper-soft); }
+  .tip p{ font-size:13.5px; color:var(--text-dim); }
+
+  footer{
+    max-width:1040px; margin:0 auto; padding:30px 24px 46px;
+    border-top:1px solid var(--line); margin-top:10px;
+    display:flex; justify-content:space-between; align-items:center;
+    color:var(--text-dim); font-size:13px;
+  }
+  footer a{ color:var(--copper-soft); text-decoration:none; }
+
+  @media (max-width:760px){
+    .hero{ grid-template-columns:1fr; }
+    .grid3{ grid-template-columns:1fr; }
+    nav{ display:none; }
+    .hero h1{ font-size:29px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span class="mark">M</span> Mervalazo</div>
+  <nav>
+    <a href="#">rendimientos</a>
+    <a href="#">bonos</a>
+    <a href="#">cedears</a>
+    <a href="#">aprender</a>
+  </nav>
+  <a class="cta-btn" href="#">Sumate</a>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="hero-badge"><span class="dot"></span> mercado abierto ahora</div>
+    <h1>Entendé dónde está <em>tu plata</em> hoy, sin vueltas.</h1>
+    <p>Rendimientos en pesos, bonos, CEDEARs y el dólar — explicado como te lo contaría un amigo que sabe de esto, no una pantalla de Bloomberg.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#">Ver rendimientos de hoy</a>
+      <a class="btn-ghost" href="#">Cómo funciona</a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="top"><span>Un vistazo rápido</span><span class="badge" id="badge-actualizado">actualizando…</span></div>
+    <div class="mini-row"><span class="name">Plazo fijo (TNA)</span><span class="val">38,0%</span></div>
+    <div class="mini-row"><span class="name">Dólar MEP</span><span class="val" id="val-mep">--</span></div>
+    <div class="mini-row"><span class="name">Dólar CCL</span><span class="val" id="val-ccl">--</span></div>
+    <div class="mini-row"><span class="name">Dólar oficial</span><span class="val" id="val-oficial">--</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="section-head">
+    <div class="kicker">rendimientos en pesos</div>
+    <h2>¿Dónde conviene dejar la plata quieta?</h2>
+    <p>Tres opciones simples para comparar antes de decidir.</p>
+  </div>
+  <div class="grid3">
+    <div class="card">
+      <div class="icon">💧</div>
+      <div class="name">Mervalazo Liquidez</div>
+      <div class="desc">Podés sacar la plata cuando quieras</div>
+      <div class="num">39,2%</div>
+      <div class="sub">TNA · equivale a 47,3% TEA</div>
+    </div>
+    <div class="card">
+      <div class="icon">🌱</div>
+      <div class="name">Ahorro Pesos Plus</div>
+      <div class="desc">Ideal para guardar sin pensar</div>
+      <div class="num">37,8%</div>
+      <div class="sub">TNA · equivale a 45,6% TEA</div>
+    </div>
+    <div class="card">
+      <div class="icon">🎯</div>
+      <div class="name">Renta Fija Corto Plazo</div>
+      <div class="desc">Un poco más de rendimiento, casi sin espera</div>
+      <div class="num">41,5%</div>
+      <div class="sub">TNA · pensado para 1 a 3 meses</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <div class="kicker">bonos en dólares</div>
+    <h2>Los bonos que más se preguntan en el grupo</h2>
+    <p>AL30, GD30 y compañía — sin la jerga.</p>
+  </div>
+  <div class="list-card" id="lista-bonos">
+    <div class="list-row">
+      <div class="list-left">
+        <div class="avatar">AL</div>
+        <div><div class="list-name">AL30</div><div class="list-sub">Ley local · vence 2030</div></div>
+      </div>
+      <div class="list-right"><div class="list-price">--</div><div class="list-delta">cargando…</div></div>
+    </div>
+  </div>
+  <p style="font-size:12px;color:var(--text-dim);margin-top:10px;">Se muestran los primeros bonos que devuelve la fuente en vivo.</p>
+</section>
+
+<section>
+  <div class="section-head">
+    <div class="kicker">cedears</div>
+    <h2>Empresas de afuera, comprables en pesos</h2>
+  </div>
+  <div class="list-card" id="lista-cedears">
+    <div class="list-row">
+      <div class="list-left">
+        <div class="avatar">$</div>
+        <div><div class="list-name">Cargando…</div><div class="list-sub">&nbsp;</div></div>
+      </div>
+      <div class="list-right"><div class="list-price">--</div><div class="list-delta">--</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="tip">
+    <div class="icon">💡</div>
+    <div>
+      <b>Dato del día</b>
+      <p>TNA y TEA no son lo mismo: la TEA ya incluye el efecto de reinvertir los intereses, por eso siempre da un poco más alta. Cuando compares rendimientos, mirá la TEA.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>Mervalazo — aprendemos finanzas argentinas juntos.</div>
+  <div><a href="#">Instagram</a> &nbsp;·&nbsp; <a href="#">Sumate a la comunidad</a></div>
+</footer>
+
+<script>
+  const ENDPOINT = "/api/market-data";
+  const REFRESCO_MS = 60000; // 60s
+
+  function formatoPeso(n) {
+    if (n == null) return "--";
+    return "$" + Number(n).toLocaleString("es-AR", { maximumFractionDigits: 2 });
+  }
+
+  function claseVar(v) {
+    if (v == null) return "";
+    return v >= 0 ? "up" : "down";
+  }
+
+  function textoVar(v) {
+    if (v == null) return "";
+    const flecha = v >= 0 ? "↑" : "↓";
+    return `${v >= 0 ? "+" : ""}${v.toFixed(1)}% ${flecha}`;
+  }
+
+  function filaLista(avatarTxt, nombre, sub, precio, varDia) {
+    return `
+      <div class="list-row">
+        <div class="list-left">
+          <div class="avatar">${avatarTxt}</div>
+          <div><div class="list-name">${nombre}</div><div class="list-sub">${sub}</div></div>
+        </div>
+        <div class="list-right">
+          <div class="list-price">${precio}</div>
+          <div class="list-delta ${claseVar(varDia)}" style="color:${varDia >= 0 ? "var(--up)" : "var(--down)"}">${textoVar(varDia)}</div>
+        </div>
+      </div>`;
+  }
+
+  async function actualizar() {
+    const badge = document.getElementById("badge-actualizado");
+    try {
+      const res = await fetch(ENDPOINT);
+      const data = await res.json();
+
+      if (data.dolar) {
+        document.getElementById("val-mep").textContent = formatoPeso(data.dolar.mep);
+        document.getElementById("val-ccl").textContent = formatoPeso(data.dolar.ccl);
+        document.getElementById("val-oficial").textContent = formatoPeso(data.dolar.oficial);
+      }
+
+      if (data.bonos && data.bonos.length) {
+        document.getElementById("lista-bonos").innerHTML = data.bonos
+          .map((b) => filaLista(b.ticker.slice(0, 2), b.ticker, "Fuente en vivo", b.precio ?? "--", b.var_dia))
+          .join("");
+      }
+
+      if (data.cedears && data.cedears.length) {
+        document.getElementById("lista-cedears").innerHTML = data.cedears
+          .map((c) => filaLista("$", c.ticker, "CEDEAR", formatoPeso(c.precio), c.var_dia))
+          .join("");
+      }
+
+      const hora = new Date(data.actualizado).toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
+      badge.textContent = `actualizado ${hora}`;
+    } catch (err) {
+      badge.textContent = "sin conexión — reintentando";
+      console.error("Error al traer datos de mercado:", err);
+    }
+  }
+
+  actualizar();
+  setInterval(actualizar, REFRESCO_MS);
+</script>
+
+</body>
+</html>
